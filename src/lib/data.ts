@@ -3,6 +3,7 @@ import { getAdminSupabase, SUPABASE_READY } from "./supabase/admin";
 import type {
   Category,
   MenuItem,
+  MenuItemInput,
   Order,
   OrderItem,
   OrderStatus,
@@ -91,8 +92,6 @@ export async function getMenuItem(id: string): Promise<MenuItem | null> {
   }
   return store().menu.find((i) => i.id === id) ?? null;
 }
-
-export type MenuItemInput = Omit<MenuItem, "id" | "created_at">;
 
 export async function createMenuItem(input: MenuItemInput): Promise<MenuItem> {
   if (SUPABASE_READY) {
