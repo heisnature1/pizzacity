@@ -5,6 +5,7 @@ import type { Category } from "@/lib/types";
 import { MenuCard } from "@/components/MenuCard";
 
 export const metadata = { title: "Menu" };
+export const instant = false;
 
 const VALID: Category[] = CATEGORIES.map((c) => c.id);
 

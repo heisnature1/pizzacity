@@ -20,6 +20,8 @@ export interface MenuItem {
   created_at?: string;
 }
 
+export type MenuItemInput = Omit<MenuItem, "id" | "created_at">;
+
 export interface OrderItem {
   id: string;
   name: string;
