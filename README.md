@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pizza City Ghana 🍕
 
-## Getting Started
+A modern, fast storefront and admin dashboard for **Pizza City Ghana** — wood-fired
+pizza, shawarma, burgers, wings, stir-fry noodles and thick milkshakes, served
+across **Winneba, Cape Coast and Accra**.
 
-First, run the development server:
+> Bringing people together, one bite at a time.
+
+## Features
+
+- **Storefront** — home, full menu with category filtering, branch locations &
+  hours, and a build-your-own order flow.
+- **Admin dashboard** — password-protected area to manage the menu and order
+  statuses.
+- **Polished UI** — 3D hero scene, scroll-reveal sections, pointer-tilt cards,
+  loading spinners and skeleton states.
+- **Supabase-ready** — the data layer upgrades automatically from seed data to
+  Supabase once environment variables are configured.
+
+## Tech stack
+
+- [Next.js](https://nextjs.org) (App Router) + React 19
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [Supabase](https://supabase.com) (optional backend)
+- Deployed on [Vercel](https://vercel.com)
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable          | Required | Description                                  |
+| ----------------- | -------- | -------------------------------------------- |
+| `ADMIN_PASSWORD`  | No       | Admin dashboard password (defaults to `pizzacity`). |
+| `SUPABASE_URL`    | No       | Enables the Supabase backend when set.       |
+| `SUPABASE_ANON_KEY` | No     | Public anon key for Supabase.                |
+| `SUPABASE_SERVICE_ROLE_KEY` | No | Service role key for admin writes.     |
 
-## Learn More
+Without Supabase configured, the app runs on an in-memory seed dataset.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command         | Description                  |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the dev server.        |
+| `npm run build` | Production build.            |
+| `npm run start` | Serve the production build.  |
+| `npm run lint`  | Lint with ESLint.            |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Branches & deployment
 
-## Deploy on Vercel
+- `main` — production, auto-deployed to Vercel.
+- Feature work happens on short-lived branches and is merged via pull request.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Internal use for Pizza City Ghana.

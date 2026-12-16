@@ -1,17 +1,36 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Project guide
 
-## This is NOT the Next.js you know
+This is the **Pizza City Ghana** web app: a Next.js (App Router) storefront with an
+admin dashboard, styled with Tailwind CSS v4.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Commands
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+- `npm run dev` — local dev server
+- `npm run build` — production build (must pass before deploy)
+- `npm run lint` — ESLint
 
-<!-- END:nextjs-agent-rules -->
+## Architecture
 
-<!-- BEGIN:nextjs-agent-upgrade -->
+- `src/app/(site)/*` — public storefront (home, menu, locations, order).
+- `src/app/admin/*` — password-protected admin (login, menu, orders).
+- `src/app/api/*` — menu / orders / auth routes.
+- `src/components/*` — UI, including `components/ui/*` (Spinner, Skeleton,
+  Reveal, TiltCard, ScrollProgress, Scene).
+- `src/lib/*` — config, types, data layer, auth, Supabase helpers.
+- `src/proxy.ts` — guards `/admin/*` (Next 16 proxy convention).
 
-## Next.js upgrade reminders
+## Data layer
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+`src/lib/data.ts` reads menu and orders. When `SUPABASE_URL` and the keys are set
+it uses Supabase; otherwise it falls back to in-memory seed data in `src/lib/seed.ts`.
+Add new menu items via the admin dashboard (or seed data) — don't hard-code product
+copy in components.
 
-<!-- END:nextjs-agent-upgrade -->
+## Conventions
+
+- Brand colours live in `src/app/globals.css` (`@theme`). Reuse them; don't add
+  one-off hex values in components.
+- Use the `.btn`, `.card`, `.chip`, `.input` component classes.
+- Animations: scroll reveals via `<Reveal>`, 3D tilt via `<TiltCard>`, loaders via
+  `<Spinner>`/`<Skeleton>`. Respect `prefers-reduced-motion` (handled globally).
+- Keep the storefront professional and on-brand; avoid placeholder or demo copy.

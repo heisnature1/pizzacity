@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { MenuItem, OrderItem } from "@/lib/types";
 import { CATEGORIES, BRAND } from "@/lib/config";
+import { Spinner } from "@/components/ui/Spinner";
 
 type Branch = { id: string; city: string };
 
@@ -252,9 +253,16 @@ export function OrderForm({
           <button
             onClick={submit}
             disabled={submitting}
-            className="btn btn-primary mt-4 w-full py-3 text-base"
+            className="btn btn-primary mt-4 w-full justify-center py-3 text-base"
           >
-            {submitting ? "Placing order…" : `Place order · ${BRAND.currency}${total}`}
+            {submitting ? (
+              <>
+                <Spinner size={20} className="text-white" />
+                Placing order…
+              </>
+            ) : (
+              `Place order · ${BRAND.currency}${total}`
+            )}
           </button>
           <p className="mt-2 text-center text-xs text-muted">
             We&apos;ll call to confirm payment &amp; timing.

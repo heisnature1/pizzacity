@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Logo } from "@/components/Logo";
+import { Spinner } from "@/components/ui/Spinner";
 
 export function LoginForm({ next }: { next: string }) {
   const [password, setPassword] = useState("");
@@ -58,10 +59,17 @@ export function LoginForm({ next }: { next: string }) {
             </p>
           )}
           <button
-            className="btn btn-primary w-full py-3"
+            className="btn btn-primary flex w-full justify-center py-3"
             disabled={loading}
           >
-            {loading ? "Signing in…" : "Sign in"}
+            {loading ? (
+              <>
+                <Spinner size={20} className="text-white" />
+                Signing in…
+              </>
+            ) : (
+              "Sign in"
+            )}
           </button>
         </form>
         <p className="mt-4 text-center text-xs text-muted">

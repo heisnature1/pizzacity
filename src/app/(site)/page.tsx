@@ -2,6 +2,9 @@ import Link from "next/link";
 import { getMenuItems } from "@/lib/data";
 import { CATEGORIES, LOCATIONS, PROMO, BRAND } from "@/lib/config";
 import { MenuCard } from "@/components/MenuCard";
+import { HeroScene, Pizza3D } from "@/components/ui/Scene";
+import { Reveal } from "@/components/ui/Reveal";
+import { TiltCard } from "@/components/ui/TiltCard";
 
 const FEATURES = [
   {
@@ -26,16 +29,42 @@ const FEATURES = [
   },
 ];
 
+const MARQUEE = [
+  "🍕 Free delivery on orders over GH₵100",
+  "📍 Now serving Winneba · Cape Coast · Accra",
+  "🌙 Winneba kitchen open 24/7",
+  "💛 Love in the Box — 5-year anniversary promo",
+  "⚡ Order in just 3 taps",
+];
+
 export default async function HomePage() {
   const featured = (await getMenuItems({ availableOnly: true })).filter(
     (i) => i.featured
   );
-  const showFeatured = featured.length ? featured : await getMenuItems();
+  const showFeatured = featured.length
+    ? featured
+    : await getMenuItems();
 
   return (
-    <div>
+    <div className="overflow-x-clip">
+      {/* Announcement marquee */}
+      <div className="border-b border-line bg-ink text-white">
+        <div className="flex overflow-hidden py-2">
+          <div className="flex shrink-0 animate-marquee items-center gap-10 pr-10">
+            {[...MARQUEE, ...MARQUEE].map((m, i) => (
+              <span
+                key={i}
+                className="whitespace-nowrap text-xs font-medium tracking-wide"
+              >
+                {m}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Hero */}
-      <section className="container-px pt-8 sm:pt-12">
+      <section className="container-px pt-10 sm:pt-14">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div className="animate-fade-up">
             <span className="chip bg-brand-soft text-brand-dark">
@@ -50,10 +79,16 @@ export default async function HomePage() {
               bringing people together, one bite at a time. 💛
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/order" className="btn btn-primary px-6 py-3 text-base">
+              <Link
+                href="/order"
+                className="btn btn-primary px-6 py-3 text-base animate-pulse-ring"
+              >
                 Order now
               </Link>
-              <Link href="/menu" className="btn btn-ghost px-6 py-3 text-base">
+              <Link
+                href="/menu"
+                className="btn btn-ghost px-6 py-3 text-base"
+              >
                 View menu
               </Link>
             </div>
@@ -73,25 +108,11 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="relative animate-fade-up">
-            <div className="overflow-hidden rounded-3xl border border-line shadow-xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/hero.jpg"
-                alt="A freshly baked Pizza City pizza"
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-5 -left-5 hidden rounded-2xl border border-line bg-surface p-4 shadow-lg sm:block">
-              <p className="text-xs font-medium text-muted">Order in</p>
-              <p className="font-display text-xl font-extrabold">3 taps ⚡</p>
-            </div>
-            <div className="absolute -right-3 top-6 hidden rounded-2xl border border-line bg-surface px-4 py-3 shadow-lg sm:block">
-              <p className="font-display text-lg font-extrabold text-brand">
-                5-Year Promo
-              </p>
-              <p className="text-xs text-muted">Love in the Box 💛</p>
-            </div>
+          <div className="animate-fade-up [animation-delay:120ms]">
+            <HeroScene
+              image="/images/hero.jpg"
+              alt="A freshly baked Pizza City pizza"
+            />
           </div>
         </div>
       </section>
@@ -113,25 +134,28 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {CATEGORIES.map((c) => (
-            <Link
-              key={c.id}
-              href={`/menu?cat=${c.id}`}
-              className="card group overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <div className="aspect-square overflow-hidden bg-surface-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={c.image}
-                  alt={c.label}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-3 text-center">
-                <p className="font-display text-sm font-bold">{c.label}</p>
-              </div>
-            </Link>
+          {CATEGORIES.map((c, i) => (
+            <Reveal key={c.id} delay={i * 60} className="h-full">
+              <TiltCard className="h-full" max={10}>
+                <Link
+                  href={`/menu?cat=${c.id}`}
+                  className="card group flex h-full flex-col overflow-hidden transition hover:shadow-md"
+                >
+                  <div className="aspect-square overflow-hidden bg-surface-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={c.image}
+                      alt={c.label}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-3 text-center">
+                    <p className="font-display text-sm font-bold">{c.label}</p>
+                  </div>
+                </Link>
+              </TiltCard>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -143,7 +167,9 @@ export default async function HomePage() {
             <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
               Fan favourites
             </h2>
-            <p className="mt-1 text-muted">The dishes our regulars can&apos;t stop ordering.</p>
+            <p className="mt-1 text-muted">
+              The dishes our regulars can&apos;t stop ordering.
+            </p>
           </div>
           <Link
             href="/order"
@@ -152,107 +178,130 @@ export default async function HomePage() {
             Order these
           </Link>
         </div>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {showFeatured.slice(0, 8).map((item) => (
-            <MenuCard key={item.id} item={item} />
-          ))}
-        </div>
+        <Reveal className="mt-6">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {showFeatured.slice(0, 8).map((item) => (
+              <MenuCard key={item.id} item={item} />
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* Why us */}
       <section className="container-px mt-20">
-        <div className="rounded-3xl border border-line bg-surface-2 p-8 sm:p-10">
-          <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
-            Why Pizza City?
-          </h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="rounded-2xl bg-surface p-5">
-                <div className="text-3xl">{f.icon}</div>
-                <h3 className="mt-3 font-display text-base font-bold">
-                  {f.title}
-                </h3>
-                <p className="mt-1 text-sm text-muted">{f.body}</p>
-              </div>
-            ))}
+        <Reveal>
+          <div className="rounded-3xl border border-line bg-surface-2 p-8 sm:p-10">
+            <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
+              Why Pizza City?
+            </h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {FEATURES.map((f, i) => (
+                <div
+                  key={f.title}
+                  className="rounded-2xl bg-surface p-5 transition hover:-translate-y-1 hover:shadow-md"
+                  style={{ animationDelay: `${i * 80}ms` }}
+                >
+                  <div className="text-3xl">{f.icon}</div>
+                  <h3 className="mt-3 font-display text-base font-bold">
+                    {f.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted">{f.body}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Promo */}
       <section className="container-px mt-20">
-        <div className="overflow-hidden rounded-3xl bg-brand px-8 py-10 text-white sm:px-12 sm:py-14">
-          <div className="grid items-center gap-6 sm:grid-cols-[1fr_auto]">
-            <div>
-              <span className="chip bg-white/20 text-white">
-                {PROMO.subtitle}
-              </span>
-              <h2 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl">
-                {PROMO.title}
-              </h2>
-              <p className="mt-3 max-w-xl text-white/90">{PROMO.body}</p>
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl bg-brand px-8 py-10 text-white sm:px-12 sm:py-14">
+            <div className="pointer-events-none absolute -right-10 -top-10 opacity-20">
+              <Pizza3D size={220} />
             </div>
-            <Link
-              href="/order"
-              className="btn bg-white px-6 py-3 text-base font-bold text-brand"
-            >
-              Grab the deal
-            </Link>
+            <div className="relative grid items-center gap-6 sm:grid-cols-[1fr_auto]">
+              <div>
+                <span className="chip bg-white/20 text-white">
+                  {PROMO.subtitle}
+                </span>
+                <h2 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl">
+                  {PROMO.title}
+                </h2>
+                <p className="mt-3 max-w-xl text-white/90">{PROMO.body}</p>
+              </div>
+              <Link
+                href="/order"
+                className="btn bg-white px-6 py-3 text-base font-bold text-brand"
+              >
+                Grab the deal
+              </Link>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Locations */}
       <section className="container-px mt-20">
-        <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
-          Find us
-        </h2>
-        <p className="mt-1 text-muted">Three spots across Ghana, always close by.</p>
-        <div className="mt-6 grid gap-5 sm:grid-cols-3">
-          {LOCATIONS.map((l) => (
-            <div key={l.id} className="card p-5">
-              <h3 className="font-display text-lg font-bold">{l.city}</h3>
-              <p className="mt-1 text-sm text-muted">{l.address}</p>
-              <a
-                href={`tel:${l.phone}`}
-                className="mt-3 inline-block font-semibold text-brand hover:underline"
-              >
-                {l.phoneDisplay}
-              </a>
-              <p className="mt-1 text-sm text-muted">{l.hours}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6">
-          <Link href="/locations" className="btn btn-ghost">
-            Hours &amp; directions
-          </Link>
-        </div>
+        <Reveal>
+          <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
+            Find us
+          </h2>
+          <p className="mt-1 text-muted">
+            Three spots across Ghana, always close by.
+          </p>
+          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            {LOCATIONS.map((l) => (
+              <div key={l.id} className="card p-5">
+                <h3 className="font-display text-lg font-bold">{l.city}</h3>
+                <p className="mt-1 text-sm text-muted">{l.address}</p>
+                <a
+                  href={`tel:${l.phone}`}
+                  className="mt-3 inline-block font-semibold text-brand hover:underline"
+                >
+                  {l.phoneDisplay}
+                </a>
+                <p className="mt-1 text-sm text-muted">{l.hours}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6">
+            <Link href="/locations" className="btn btn-ghost">
+              Hours &amp; directions
+            </Link>
+          </div>
+        </Reveal>
       </section>
 
       {/* CTA */}
       <section className="container-px my-20">
-        <div className="rounded-3xl border border-line bg-surface p-10 text-center shadow-sm">
-          <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
-            Hungry yet?
-          </h2>
-          <p className="mx-auto mt-2 max-w-md text-muted">
-            Order ahead for pickup or delivery and we&apos;ll have it hot and ready.
-          </p>
-          <div className="mt-6 flex justify-center gap-3">
-            <Link href="/order" className="btn btn-primary px-6 py-3 text-base">
-              Start your order
-            </Link>
-            <a
-              href={LOCATIONS[0].whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-ghost px-6 py-3 text-base"
-            >
-              WhatsApp us
-            </a>
+        <Reveal>
+          <div className="rounded-3xl border border-line bg-surface p-10 text-center shadow-sm">
+            <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
+              Hungry yet?
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-muted">
+              Order ahead for pickup or delivery and we&apos;ll have it hot and
+              ready.
+            </p>
+            <div className="mt-6 flex justify-center gap-3">
+              <Link
+                href="/order"
+                className="btn btn-primary px-6 py-3 text-base"
+              >
+                Start your order
+              </Link>
+              <a
+                href={LOCATIONS[0].whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost px-6 py-3 text-base"
+              >
+                WhatsApp us
+              </a>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

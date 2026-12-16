@@ -8,7 +8,9 @@ export const metadata: Metadata = {
     template: "%s · Pizza City",
   },
   description: BRAND.description,
-  metadataBase: new URL("https://pizzacity.example.com"),
+  metadataBase: new URL(
+    "https://pizzacity-freshlewinsky-1505s-projects.vercel.app"
+  ),
   openGraph: {
     title: "Pizza City Ghana",
     description: BRAND.description,
